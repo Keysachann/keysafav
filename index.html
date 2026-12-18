@@ -1,104 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-    <title>ここに難易度表の名前</title>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="bmstable" content="header.json" />
-    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW" crossorigin="anonymous">
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="bmstable" content="header.json">
+    <title>Keysa's_Favorite_Chart</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: #f7f8fc;
+            color: #333;
+        }
+
+        header {
+            background: #34394c;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .container-fluid {
+            max-width: 1600px;
+            padding: 0 24px;
+        }
+
+        .description {
+            background: white;
+            border: 1px solid #e0e3eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        table {
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            white-space: nowrap;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+
+        a {
+            color: #526bb0;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .stars {
+            color: #e5aa24;
+            font-size: 19px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .empty-stars {
+            color: #d5d5d5;
+        }
+
+        .level-sr {
+            color: #39966a;
+            font-weight: bold;
+        }
+
+        .level-sl {
+            color: #4979c4;
+            font-weight: bold;
+        }
+
+        .level-st {
+            color: #ce596c;
+            font-weight: bold;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+            font-size: 13px;
+        }
+    </style>
 </head>
 
 <body>
-    <header class="mb-3">
-        <nav class="navbar navbar-dark bg-dark">
-            <div class="container-fluid">
-                <span class="navbar-brand mb-0 h1">ここに難易度表の名前</span>
-            </div>
-        </nav>
-    </header>
 
-    <div class="container">
+<header>
+    <h1>Keysa's_Favorite_Chart</h1>
+    <div>Personal BMS Favorite Chart Table</div>
+</header>
 
-        <div class="alert alert-success mb-3" role="alert">
-            <p>ここに難易度表の説明文。次期難易度表フォーマット対応。</p>
-            <p>難易度表の読み込みと表示に数秒かかります。</p>
-            <hr>
-            <p class="mb-0">説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文説明文</p>
-        </div>
+<main class="container-fluid">
 
-
-        <!--ここから難易度表本体-->
-        <div>
-            <table class="table table-light table-striped table-hover" id="table_int">
-            </table>
-        </div>
-        <script language="javascript" type="text/javascript">
-            $(document).ready(function () {
-                $.getJSON($("meta[name=bmstable]").attr("content"), function (header) {
-                    $.getJSON(header.data_url, function (information) {
-                        makeBMSTable(information, header.symbol);
-                    });
-                });
-            });
-
-            function makeBMSTable(info, mark) {
-                var x = "";
-                var ev = "";
-                var count = 0;
-                var obj = $("#table_int");
-
-                obj.html("");
-                $("<thead class='table-dark'><tr><th>Level</th><th>Title</th><th>Artist</th><th>Comment</th></tr></thead><tbody>")
-                    .appendTo(obj);
-                var obj_sep = null;
-                for (var i = 0; i < info.length; i++) {
-                    if (x != info[i].level) {
-                        if (obj_sep != null) {
-                            obj_sep.html("<td colspan='4'>" + "<b>" + mark + x + " (" + count +
-                                "譜面)</b></td>");
-                        }
-                        obj_sep = $("<tr class='table-dark' style='text-align:center' id='" + mark + info[i].level +
-                            "'></tr>");
-                        obj_sep.appendTo(obj);
-                        count = 0;
-                        x = info[i].level;
-                    }
-
-                    var str = $("<tr></tr>");
-
-                    // Level
-                    $("<td width='5%'>" + mark + x + "</td>").appendTo(str);
-
-                    // Title
-                    $("<td width='45%'>" +
-                        "<a href='http://www.dream-pro.info/~lavalse/LR2IR/search.cgi?mode=ranking&bmsmd5=" + info[
-                            i]
-                        .md5 + "' target='_blank'>" + info[i].title + "</a></td>").appendTo(str);
-
-                    // Artist
-                    $("<td width='40%'>" + info[i].artist + "</td>").appendTo(str);
-
-                    // Comment
-                    $("<td width='10%'>" + info[i].comment + "</td>").appendTo(str);
-                    str.appendTo(obj);
-                    count++;
-
-                }
-                $("</tbody>").appendTo(obj);
-
-                if (obj_sep != null) {
-                    obj_sep.html("<td class='table-dark' style='text-align:center' colspan='4'>" + "<b>" + mark + x +
-                        " (" + count + "譜面)</b></td>");
-                }
-            }
-        </script>
+    <div class="description">
+        <p>きーさのお気に入りのBMS譜面をまとめた個人難易度表です。</p>
+        <p>
+            K-：Stella Regular（sr）<br>
+            K：Satellite（sl）<br>
+            K+：Stella（st）
+        </p>
+        <p class="mb-0">
+            おすすめ度：
+            <span class="stars">★★★★★</span>
+            の5段階評価
+        </p>
     </div>
 
+    <p id="status">難易度表を読み込んでいます...</p>
+
+    <div class="mb-3">
+        <label for="ratingFilter">おすすめ度：</label>
+        <select id="ratingFilter" class="form-select d-inline-block w-auto">
+            <option value="">すべて</option>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★</option>
+            <option value="3">★★★</option>
+            <option value="2">★★</option>
+            <option value="1">★</option>
+        </select>
+    </div>
+
+    <div class="table-responsive">
+        <table id="bmsTable" class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Level</th>
+                    <th>Title</th>
+                    <th>☕</th>
+                    <th>Artist</th>
+                    <th>本体</th>
+                    <th>差分</th>
+                    <th>Recommend</th>
+                    <th>Comment</th>
+                    <th>🎹</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+    Keysa's_Favorite_Chart
+    |
+    <a href="https://x.com/Keysa_Vtuber"
+       target="_blank" rel="noopener noreferrer">
+        X (Twitter)
+    </a>
+</footer>
+
+<script>
+function escapeHTML(value) {
+    return $("<div>").text(value ?? "").html();
+}
+
+function makeLink(url, label) {
+    if (!url) return "－";
+
+    try {
+        const parsed = new URL(url);
+
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+            return "－";
+        }
+
+        return $("<a>")
+            .attr("href", parsed.href)
+            .attr("target", "_blank")
+            .attr("rel", "noopener noreferrer")
+            .text(label)
+            .prop("outerHTML");
+
+    } catch {
+        return "－";
+    }
+}
+
+function makeStars(value) {
+    const rating = Number(value);
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        return "－";
+    }
+
+    return '<span class="stars">' +
+        "★".repeat(rating) +
+        '<span class="empty-stars">' +
+        "☆".repeat(5 - rating) +
+        '</span></span>';
+}
+
+async function loadTable() {
+    try {
+        const headerResponse = await fetch("header.json");
+
+        if (!headerResponse.ok) {
+            throw new Error("header.jsonの取得に失敗しました");
+        }
+
+        const header = await headerResponse.json();
+
+        const dataResponse = await fetch(header.data_url);
+
+        if (!dataResponse.ok) {
+            throw new Error("譜面データの取得に失敗しました");
+        }
+
+        const data = await dataResponse.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("JSON形式が正しくありません");
+        }
+
+        const levelOrder = header.level_order.map(String);
+
+        const rows = data.map(chart => {
+            const level = String(chart.level ?? "");
+            const index = levelOrder.indexOf(level);
+            const rank = index === -1 ? 9999 : index;
+
+            let levelClass = "level-sl";
+
+            if (level.startsWith("-")) {
+                levelClass = "level-sr";
+            } else if (level.startsWith("+")) {
+                levelClass = "level-st";
+            }
+
+            const md5 = encodeURIComponent(chart.md5 || "");
+            const sha256 = encodeURIComponent(chart.sha256 || "");
+
+            const lr2 = chart.md5
+                ? "https://www.dream-pro.info/~lavalse/LR2IR/search.cgi?mode=ranking&bmsmd5=" + md5
+                : "";
+
+            const mocha = chart.sha256
+                ? "https://mocha-repository.info/song.php?sha256=" + sha256
+                : "";
+
+            const viewer = chart.md5
+                ? "https://bms-score-viewer.pages.dev/view?md5=" + md5
+                : "";
+
+            return [
+                {
+                    display: '<span class="' + levelClass + '">' +
+                        escapeHTML(header.symbol + level) +
+                        '</span>',
+                    sort: rank
+                },
+
+                lr2
+                    ? makeLink(lr2, chart.title)
+                    : escapeHTML(chart.title),
+
+                makeLink(mocha, "☕"),
+                escapeHTML(chart.artist),
+                makeLink(chart.url, "DL"),
+                makeLink(chart.url_diff, "DL"),
+
+                {
+                    display: makeStars(chart.recommend),
+                    sort: Number(chart.recommend) || 0
+                },
+
+                escapeHTML(chart.comment),
+                makeLink(viewer, "🎹")
+            ];
+        });
+
+        const table = $("#bmsTable").DataTable({
+            data: rows,
+
+            columns: [
+                { render: { _: "display", sort: "sort" } },
+                {},
+                { orderable: false, className: "center" },
+                {},
+                { orderable: false, className: "center" },
+                { orderable: false, className: "center" },
+                { render: { _: "display", sort: "sort" } },
+                {},
+                { orderable: false, className: "center" }
+            ],
+
+            order: [[0, "asc"], [1, "asc"]],
+            pageLength: 100,
+
+            lengthMenu: [
+                [25, 50, 100, -1],
+                [25, 50, 100, "すべて"]
+            ],
+
+            language: {
+                search: "検索：",
+                lengthMenu: "_MENU_ 件表示",
+                info: "全 _TOTAL_ 譜面中 _START_ ～ _END_ 件",
+                infoEmpty: "0 譜面",
+                infoFiltered: "（全 _MAX_ 譜面から抽出）",
+                zeroRecords: "該当する譜面がありません",
+                emptyTable: "登録されている譜面がありません",
+                paginate: {
+                    first: "最初",
+                    last: "最後",
+                    next: "次へ",
+                    previous: "前へ"
+                }
+            }
+        });
+
+        $.fn.dataTable.ext.search.push(
+            function(settings, searchData, dataIndex, rowData) {
+                if (settings.nTable.id !== "bmsTable") {
+                    return true;
+                }
+
+                const selected = $("#ratingFilter").val();
+
+                return selected === "" ||
+                    rowData[6].sort === Number(selected);
+            }
+        );
+
+        $("#ratingFilter").on("change", function() {
+            table.draw();
+        });
+
+        $("#status").text("登録譜面数：" + data.length);
+
+    } catch (error) {
+        $("#status").text(
+            "読み込みに失敗しました：" + error.message
+        );
+
+        console.error(error);
+    }
+}
+
+$(document).ready(loadTable);
+</script>
+
+</body>
 </html>
